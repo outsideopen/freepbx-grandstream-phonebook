@@ -36,7 +36,7 @@
 	} else {
 		$PHP_AUTH_USER = mysqli_real_escape_string($mysqli, $_SERVER['PHP_AUTH_USER']);
 		$userPasswordLookupResult = DBQuery("select * from sip where id='$PHP_AUTH_USER' and keyword='secret'");
-		if (!$userPasswordLookupResult || !$userPasswordLookupResult[0]['data'] == $_SERVER['PHP_AUTH_PW']) {
+		if (!$userPasswordLookupResult || $userPasswordLookupResult[0]['data'] !== $_SERVER['PHP_AUTH_PW']) {
 			httpAuthenticate();
 		}
 	}
